@@ -1,4 +1,4 @@
-# FirstIAappWithOllama
+# AiOrderAssistant
 
 Assistant IA de gestion des commandes développé avec **Spring Boot**, **LangChain4j** et **Ollama**. Il interroge une base **PostgreSQL** au moyen d'outils Java exposés au modèle de langage.
 
