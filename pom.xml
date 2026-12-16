@@ -43,6 +43,11 @@
             <artifactId>langchain4j-document-parser-apache-pdfbox</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-pgvector</artifactId>
+        </dependency>
+
         <!-- Ollama integration -->
         <dependency>
             <groupId>dev.langchain4j</groupId>

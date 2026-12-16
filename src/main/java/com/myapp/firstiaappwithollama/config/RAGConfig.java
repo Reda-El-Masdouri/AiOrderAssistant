@@ -6,11 +6,12 @@ import dev.langchain4j.model.ollama.OllamaEmbeddingModel;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.store.embedding.EmbeddingStore;
-import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
+import dev.langchain4j.store.embedding.pgvector.PgVectorEmbeddingStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import javax.sql.DataSource;
 import java.time.Duration;
 
 @Configuration
@@ -29,9 +30,19 @@ public class RAGConfig {
     }
 
     @Bean
-    public EmbeddingStore<TextSegment> embeddingStore() {
+    public EmbeddingStore<TextSegment> embeddingStore(
+            DataSource dataSource,
+            EmbeddingModel embeddingModel
+    ) {
 
-        return new InMemoryEmbeddingStore<>();
+        return PgVectorEmbeddingStore.datasourceBuilder()
+                // use configured db
+                .datasource(dataSource)
+                .table("policy_embeddings")
+                .dimension(embeddingModel.dimension())
+                .createTable(true)
+                .dropTableFirst(false)
+                .build();
     }
 
     @Bean

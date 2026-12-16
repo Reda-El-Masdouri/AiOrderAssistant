@@ -19,6 +19,9 @@ target/
 *.iml
 *.ipr
 
+### db dump ###
+*.dump
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
